@@ -10,6 +10,12 @@ export default defineI18nConfig(() => ({
       head: {
         title: "Finley Ge",
       },
+      theme: {
+        system: "System",
+        light: "Light",
+        dark: "Dark",
+        switchAria: "Theme: {current} (switch to {next})",
+      },
       common: {
         blog: "Blog",
         projects: "Projects",
@@ -166,6 +172,12 @@ export default defineI18nConfig(() => ({
       },
       head: {
         title: "Finley Ge",
+      },
+      theme: {
+        system: "跟随系统",
+        light: "浅色",
+        dark: "深色",
+        switchAria: "主题：{current}（点击切换到{next}）",
       },
       common: {
         blog: "博客",

@@ -1,20 +1,39 @@
 <script setup lang="ts">
 import Button from "~/components/common/Button.vue";
 import LogoTitle from "./LogoTitle.vue";
-import { Sun, Moon } from "@vicons/carbon";
+import { Screen, Sun, Moon } from "@vicons/carbon";
 import ColorfulButton from "~/components/common/ColorfulButton.vue";
+import { getNextThemeMode, normalizeThemeMode } from "~/utils/color-mode";
 
 const colorMode = useColorMode();
 const localePath = useLocalePath();
 const switchLocalePath = useSwitchLocalePath();
 const route = useRoute();
 const router = useRouter();
+const isMounted = ref(false);
+
+onMounted(() => {
+  isMounted.value = true;
+});
+
+const currentTheme = computed(() =>
+  isMounted.value ? normalizeThemeMode(colorMode.preference) : "system",
+);
+
+const nextTheme = computed(() => getNextThemeMode(currentTheme.value));
 
 function toggleTheme() {
-  colorMode.preference = colorMode.value === "dark" ? "light" : "dark";
+  colorMode.preference = getNextThemeMode(colorMode.preference);
 }
 
 const { t, locale } = useI18n();
+
+const themeButtonLabel = computed(() =>
+  t("theme.switchAria", {
+    current: t(`theme.${currentTheme.value}`),
+    next: t(`theme.${nextTheme.value}`),
+  }),
+);
 
 async function toggleLocale() {
   const nextLocale = locale.value === "en" ? "zh" : "en";
@@ -84,11 +103,13 @@ const isTabActive = (link: string) => {
     <div class="toolbar__controls">
       <Button
         circle
-        :aria-label="colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+        :aria-label="themeButtonLabel"
+        :title="themeButtonLabel"
         @click="toggleTheme"
       >
         <template #icon>
-          <Sun v-if="colorMode.value == 'dark'" />
+          <Screen v-if="currentTheme === 'system'" />
+          <Sun v-else-if="currentTheme === 'light'" />
           <Moon v-else />
         </template>
       </Button>
