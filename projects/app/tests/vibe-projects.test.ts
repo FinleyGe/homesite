@@ -7,12 +7,28 @@ import {
 } from "../app/const/projects";
 
 describe("vibe projects", () => {
-  it("contains the three configured GitHub repositories", () => {
-    expect(vibeProjects.map((project) => project.repo)).toEqual([
-      "FinleyGe/proxy-tunnel-logger",
-      "FinleyGe/ezmock",
-      "FinleyGe/github-tools",
-    ]);
+  it("loads valid, unique project entries from projects.json", () => {
+    expect(vibeProjects.length).toBeGreaterThan(0);
+
+    const ids = new Set<string>();
+    const repos = new Set<string>();
+
+    for (const project of vibeProjects) {
+      expect(project.id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      expect(project.title.trim().length).toBeGreaterThan(0);
+      expect(project.repo).toMatch(/^[^/\s]+\/[^/\s]+$/);
+      expect(project.href).toBe(`https://github.com/${project.repo}`);
+      expect(project.description.en.trim().length).toBeGreaterThan(0);
+      expect(project.description.zh.trim().length).toBeGreaterThan(0);
+      expect(Number.isInteger(project.fallbackStars)).toBe(true);
+      expect(project.fallbackStars).toBeGreaterThanOrEqual(0);
+
+      ids.add(project.id);
+      repos.add(project.repo);
+    }
+
+    expect(ids.size).toBe(vibeProjects.length);
+    expect(repos.size).toBe(vibeProjects.length);
   });
 
   it("initializes projects with fallback star counts", () => {
