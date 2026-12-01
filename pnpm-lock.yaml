@@ -71,9 +71,6 @@ importers:
       vue3-toastify:
         specifier: 0.2.8
         version: 0.2.8(vue@3.5.45(typescript@5.9.3))
-      yaml:
-        specifier: ^2.9.0
-        version: 2.9.0
       zod:
         specifier: 3.25.76
         version: 3.25.76
