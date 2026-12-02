@@ -33,13 +33,13 @@
     "fallbackStars": 0
   },
   {
-    "id": "lark-skills",
-    "title": "Lark Skills",
-    "repo": "FinleyGe/lark-skills",
-    "href": "https://github.com/FinleyGe/lark-skills",
+    "id": "skills",
+    "title": "Agent Skills",
+    "repo": "FinleyGe/skills",
+    "href": "https://github.com/FinleyGe/skills",
     "description": {
-      "en": "A lightweight router skill for Feishu / Lark (lark-cli) that discovers and loads 25+ bundled skills on demand to reduce context overhead.",
-      "zh": "面向飞书 / Lark（lark-cli）的轻量级路由 Skill，按需发现并加载 25+ 内置能力，显著降低上下文开销。"
+      "en": "A personal collection of reusable Agent Skills installable via npx skills add, including the lightweight lark-skills dynamic loader for Feishu / Lark.",
+      "zh": "个人维护的可复用 Agent Skills 集合，支持通过 npx skills add 安装，内置面向飞书 / Lark 的轻量级动态加载器 lark-skills。"
     },
     "fallbackStars": 0
   }
