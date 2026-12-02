@@ -174,6 +174,11 @@ const contactLinks = computed<ContactLink[]>(() => [
     internal: true,
   },
   {
+    label: t("home.contact.telegram"),
+    href: "https://t.me/finley_channel",
+    platform: "t.me/finley_channel",
+  },
+  {
     label: t("home.contact.zhihu"),
     href: "https://www.zhihu.com/people/ge-jun-75-34",
     platform: "zhihu.com",

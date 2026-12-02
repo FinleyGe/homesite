@@ -44,6 +44,6 @@ title: about
 
 你可以通过 :common-colorful-button{link="mailto:finleyge@qq.com" color="pink"}[邮箱]联系我。
 关注我的 :common-colorful-button{link="https://g0v.social/@FinleyGe@g0v.social" color="#5A4DDF"}[Mastodon]，
-我偶尔会在上面发帖。
+我偶尔会在上面发帖，或者订阅我的 :common-colorful-button{link="https://t.me/finley_channel" color="#26A5E4"}[Telegram 频道]。
 
 你也可以关注我在 :common-colorful-button{link="https://www.zhihu.com/people/ge-jun-75-34" color="#0751bc"}[知乎] 上的动态，以及 :common-colorful-button{link="https://space.bilibili.com/62847286" color="pink"}[哔哩哔哩]。
