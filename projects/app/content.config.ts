@@ -24,6 +24,20 @@ export default defineContentConfig({
             createdAt: z.string(),
           })
           .optional(),
+        ai: z
+          .object({
+            ratio: z.number().min(0).max(100).optional(),
+            contributions: z
+              .array(
+                z.object({
+                  model: z.string(),
+                  ratio: z.number().min(0).max(100).optional(),
+                  note: z.string().optional(),
+                }),
+              )
+              .optional(),
+          })
+          .optional(),
       }),
     }),
   },

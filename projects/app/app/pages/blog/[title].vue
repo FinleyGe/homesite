@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowLeft } from "@vicons/carbon";
 import { useSeoMeta } from "nuxt/app";
+import AiConcentration from "~/components/blog/AiConcentration.vue";
 
 const route = useRoute();
 const localePath = useLocalePath();
@@ -110,6 +111,8 @@ useHead({
               <dd>{{ languageLabel }}</dd>
             </div>
           </dl>
+
+          <AiConcentration :ai="data.ai" />
 
           <div v-if="data.tags?.length" class="article-header__tags">
             <NuxtLink

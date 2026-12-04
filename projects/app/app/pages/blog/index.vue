@@ -8,6 +8,7 @@ import {
   Rss,
   Search,
 } from "@vicons/carbon";
+import AiConcentration from "~/components/blog/AiConcentration.vue";
 import Button from "~/components/common/Button.vue";
 
 const BLOGS_PER_PAGE = 10;
@@ -37,6 +38,7 @@ const { data: blogs } = await useAsyncData("blogs", () => {
       "tags",
       "cover",
       "coverAlt",
+      "ai",
     )
     .all();
 });
@@ -329,17 +331,21 @@ const openFeed = () => {
             </p>
           </NuxtLink>
 
-          <div v-if="blog.tags?.length" class="blog-row__tags" aria-label="Blog tags">
-            <button
-              v-for="tag in blog.tags"
-              :key="tag"
-              type="button"
-              class="blog-tag"
-              :class="{ 'is-active': queryTag === tag }"
-              @click="() => setBlogQuery('tag', queryTag === tag ? null : tag)"
-            >
-              #{{ tag }}
-            </button>
+          <div class="blog-row__footer">
+            <AiConcentration :ai="blog.ai" compact />
+
+            <div v-if="blog.tags?.length" class="blog-row__tags" aria-label="Blog tags">
+              <button
+                v-for="tag in blog.tags"
+                :key="tag"
+                type="button"
+                class="blog-tag"
+                :class="{ 'is-active': queryTag === tag }"
+                @click="() => setBlogQuery('tag', queryTag === tag ? null : tag)"
+              >
+                #{{ tag }}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -605,11 +611,18 @@ const openFeed = () => {
   line-height: 1.65;
 }
 
+.blog-row__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
 .blog-row__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
 }
 
 .blog-tag {

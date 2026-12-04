@@ -87,6 +87,11 @@ export default defineI18nConfig(() => ({
         clearFilter: "Clear filter",
         latestPost: "Latest post",
         readArticle: "Read post",
+        aiConcentration: "AI Concentration",
+        aiContributionsAria: "AI concentration {ratio}, view contributing models",
+        aiNone: "No AI",
+        aiZeroAria: "No AI (0%), view details",
+        aiZeroNote: "Written by hand with no AI assistance.",
       },
       home: {
         eyebrow: "Personal homesite",
@@ -251,6 +256,11 @@ export default defineI18nConfig(() => ({
         clearFilter: "清除筛选",
         latestPost: "最新文章",
         readArticle: "阅读全文",
+        aiConcentration: "AI 浓度",
+        aiContributionsAria: "AI 浓度 {ratio}，查看参与贡献的模型",
+        aiNone: "无 AI",
+        aiZeroAria: "无 AI（0%），查看详情",
+        aiZeroNote: "纯人工撰写，无 AI 参与。",
       },
       home: {
         eyebrow: "个人主页",
