@@ -8,6 +8,13 @@ tags:
   - headscale
 cover: /images/blogs/android-clash-tailscale-config/cover.jpg
 coverAlt: 深色木桌上两路编织线缆汇入黄铜与玻璃分流盒并合为一路的静物摄影，隐喻 Clash 与 Tailscale 共存分流。
+description: 利用新版 Mihomo 内核原生 Tailscale 出站支持，在 Android 免 Root 环境下通过 Clash 覆写脚本接入自部署 Headscale，实现 Clash 与 Tailscale 共存分流。
+ai:
+  ratio: 65
+  contributions:
+    - model: Gemini 4 Neon
+      ratio: 65
+      note: 编写 Mihomo 附加覆写脚本代码
 ---
 
 # Android 系统免 Root 实现 Clash 和 Tailscale（Headscale 自部署）共存终极教程
