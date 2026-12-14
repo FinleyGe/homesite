@@ -1,5 +1,6 @@
 import { readdirSync } from "node:fs";
 import { extname, join, relative } from "node:path";
+import { resolveBlogReadingTime } from "./shared/utils/reading-time";
 
 const getBlogRoutes = () => {
   const blogDir = join(process.cwd(), "content/blog");
@@ -111,6 +112,19 @@ export default defineNuxtConfig({
   },
 
   compatibilityDate: "2025-07-15",
+
+  hooks: {
+    "content:file:afterParse"(ctx) {
+      if (ctx.collection.name !== "blog" || typeof ctx.file.body !== "string") {
+        return;
+      }
+
+      ctx.content.readingTime = resolveBlogReadingTime(
+        ctx.file.body,
+        ctx.content.readingTime,
+      );
+    },
+  },
 
   nitro: {
     prerender: {

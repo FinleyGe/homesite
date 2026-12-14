@@ -10,6 +10,7 @@ import {
 } from "@vicons/carbon";
 import AiConcentration from "~/components/blog/AiConcentration.vue";
 import Button from "~/components/common/Button.vue";
+import { resolveReadingTimeMinutes } from "#shared/utils/reading-time";
 
 const BLOGS_PER_PAGE = 10;
 
@@ -39,6 +40,7 @@ const { data: blogs } = await useAsyncData("blogs", () => {
       "cover",
       "coverAlt",
       "ai",
+      "readingTime",
     )
     .all();
 });
@@ -176,7 +178,12 @@ const currentPage = computed(() => {
 
 const BlogListPaginated = computed(() => {
   const start = (currentPage.value - 1) * BLOGS_PER_PAGE;
-  return BlogListFiltered.value.slice(start, start + BLOGS_PER_PAGE);
+  return BlogListFiltered.value
+    .slice(start, start + BLOGS_PER_PAGE)
+    .map((blog) => ({
+      ...blog,
+      readingTimeMinutes: resolveReadingTimeMinutes(blog.readingTime),
+    }));
 });
 
 const visiblePages = computed(() => {
@@ -320,6 +327,10 @@ const openFeed = () => {
               <span>{{ blog.update ?? blog.create }}</span>
               <span aria-hidden="true">·</span>
               <span>{{ t(`lang.${blog.lang}`) }}</span>
+              <template v-if="blog.readingTimeMinutes">
+                <span aria-hidden="true">·</span>
+                <span>{{ t("blog.readingTimeRead", { minutes: blog.readingTimeMinutes }) }}</span>
+              </template>
             </div>
 
             <h2 class="blog-row__title">
@@ -576,6 +587,7 @@ const openFeed = () => {
 
 .blog-row__meta {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   color: var(--color-text-muted);
@@ -583,7 +595,6 @@ const openFeed = () => {
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
-  white-space: nowrap;
 }
 
 .blog-row__title {

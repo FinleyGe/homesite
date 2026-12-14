@@ -2,6 +2,7 @@
 import { ArrowLeft } from "@vicons/carbon";
 import { useSeoMeta } from "nuxt/app";
 import AiConcentration from "~/components/blog/AiConcentration.vue";
+import { resolveReadingTimeMinutes } from "#shared/utils/reading-time";
 
 const route = useRoute();
 const localePath = useLocalePath();
@@ -28,6 +29,9 @@ const languageLabel = computed(() => {
   const lang = data.value?.lang;
   return lang ? t(`lang.${lang}`) : null;
 });
+const readingTimeMinutes = computed(() =>
+  resolveReadingTimeMinutes(data.value?.readingTime),
+);
 const isTocOpen = ref(false);
 
 useSeoMeta({
@@ -109,6 +113,11 @@ useHead({
             <div v-if="languageLabel" class="article-header__meta-item">
               <dt>{{ t("blog.language") }}</dt>
               <dd>{{ languageLabel }}</dd>
+            </div>
+
+            <div v-if="readingTimeMinutes" class="article-header__meta-item">
+              <dt>{{ t("blog.readingTime") }}</dt>
+              <dd>{{ t("blog.readingTimeMinutes", { minutes: readingTimeMinutes }) }}</dd>
             </div>
           </dl>
 

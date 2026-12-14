@@ -38,6 +38,12 @@ export default defineContentConfig({
               .optional(),
           })
           .optional(),
+        readingTime: z
+          .object({
+            minutes: z.number().int().min(0),
+            words: z.number().int().min(0),
+          })
+          .optional(),
       }),
     }),
   },

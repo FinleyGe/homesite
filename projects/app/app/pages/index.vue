@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrowRight } from "@vicons/carbon";
+import { resolveReadingTimeMinutes } from "#shared/utils/reading-time";
 
 type HomeCta = {
   label: string;
@@ -40,7 +41,7 @@ const {
 const { data: recentBlogs } = await useAsyncData("home-recent-blogs", () =>
   queryCollection("blog")
     .order("create", "DESC")
-    .select("id", "title", "path", "description", "create", "update", "lang", "cover", "coverAlt")
+    .select("id", "title", "path", "description", "create", "update", "lang", "cover", "coverAlt", "readingTime")
     .limit(4)
     .all(),
 );
@@ -73,6 +74,10 @@ const featuredBlog = computed(() => {
   const list = recentBlogs.value ?? [];
   return list.find((item) => Boolean(item.cover)) ?? list[0] ?? null;
 });
+
+const featuredReadingTimeMinutes = computed(() =>
+  resolveReadingTimeMinutes(featuredBlog.value?.readingTime),
+);
 
 const secondaryBlogs = computed(() => {
   const list = recentBlogs.value ?? [];
@@ -299,6 +304,10 @@ const stateBody = computed(() => {
               <span>{{ featuredBlog.update ?? featuredBlog.create }}</span>
               <span aria-hidden="true">·</span>
               <span>{{ t(`lang.${featuredBlog.lang}`) }}</span>
+              <template v-if="featuredReadingTimeMinutes">
+                <span aria-hidden="true">·</span>
+                <span>{{ t("blog.readingTimeRead", { minutes: featuredReadingTimeMinutes }) }}</span>
+              </template>
             </p>
             <h3 class="home-featured__title">
               {{ featuredBlog.title }}
@@ -525,6 +534,7 @@ const stateBody = computed(() => {
 
 .home-featured__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin: 0;
