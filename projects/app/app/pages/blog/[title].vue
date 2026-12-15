@@ -3,6 +3,7 @@ import { ArrowLeft } from "@vicons/carbon";
 import { useSeoMeta } from "nuxt/app";
 import AiConcentration from "~/components/blog/AiConcentration.vue";
 import { resolveReadingTimeMinutes } from "#shared/utils/reading-time";
+import { toAbsoluteUrl, toBlogMarkdownPath } from "#shared/utils/site";
 
 const route = useRoute();
 const localePath = useLocalePath();
@@ -22,7 +23,13 @@ const articleCover = computed(() => data.value?.cover);
 const articleCoverAlt = computed(
   () => data.value?.coverAlt ?? data.value?.title ?? "",
 );
-const coverImage = computed(() => articleCover.value ?? "/favicon.ico");
+const coverImage = computed(() =>
+  toAbsoluteUrl(articleCover.value ?? "/favicon.ico"),
+);
+const canonicalUrl = computed(() => toAbsoluteUrl(`/blog/${slug.value}`));
+const markdownUrl = computed(() =>
+  toAbsoluteUrl(toBlogMarkdownPath(`/blog/${slug.value}`)),
+);
 const publishedAt = computed(() => data.value?.create);
 const updatedAt = computed(() => data.value?.update);
 const languageLabel = computed(() => {
@@ -47,6 +54,18 @@ useHead({
   htmlAttrs: {
     lang: locale,
   },
+  link: [
+    {
+      rel: "canonical",
+      href: canonicalUrl,
+    },
+    {
+      rel: "alternate",
+      type: "text/markdown",
+      title: computed(() => title.value ?? slug.value),
+      href: markdownUrl,
+    },
+  ],
 });
 </script>
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import "vue3-toastify/dist/index.css";
 import { MASTODON_CONFIG } from "~/const/mastodon";
+import { SITE_URL } from "#shared/utils/site";
 
 const { t, locale } = useI18n();
 
@@ -10,6 +11,12 @@ useHead({
     {
       rel: "me",
       href: MASTODON_CONFIG.profileUrl,
+    },
+    {
+      rel: "alternate",
+      type: "application/rss+xml",
+      title: "Finley Ge Blog RSS",
+      href: `${SITE_URL}/blog/rss.xml`,
     },
   ],
   script: [

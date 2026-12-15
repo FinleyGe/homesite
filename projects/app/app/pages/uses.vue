@@ -1,9 +1,21 @@
 <script setup lang="ts">
+import { toAbsoluteUrl } from "#shared/utils/site";
+
 const { t } = useI18n();
 
 const { data } = await useAsyncData("about-uses", () =>
   queryCollection("about").where("title", "=", "uses").first(),
 );
+
+useHead({
+  link: [
+    {
+      rel: "alternate",
+      type: "text/markdown",
+      href: toAbsoluteUrl("/uses.md"),
+    },
+  ],
+});
 </script>
 
 <template>

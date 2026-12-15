@@ -1,10 +1,14 @@
 import { readdirSync } from "node:fs";
 import { extname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 import { resolveBlogReadingTime } from "./shared/utils/reading-time";
 
-const getBlogRoutes = () => {
-  const blogDir = join(process.cwd(), "content/blog");
-  const routes: string[] = [];
+const appRootDir = fileURLToPath(new URL(".", import.meta.url));
+const contentDir = join(appRootDir, "content");
+
+const getBlogSlugs = () => {
+  const blogDir = join(contentDir, "blog");
+  const slugs: string[] = [];
 
   const walk = (dir: string) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -19,15 +23,19 @@ const getBlogRoutes = () => {
         const slug = relative(blogDir, path)
           .replace(/\\/g, "/")
           .replace(/\.md$/, "");
-        routes.push(`/blog/${slug}`);
+        slugs.push(slug);
       }
     }
   };
 
   walk(blogDir);
 
-  return routes;
+  return slugs;
 };
+
+const blogSlugs = getBlogSlugs();
+const blogRoutes = blogSlugs.map((slug) => `/blog/${slug}`);
+const blogMarkdownRoutes = blogSlugs.map((slug) => `/blog/${slug}.md`);
 
 export default defineNuxtConfig({
   // experimental: {
@@ -126,9 +134,26 @@ export default defineNuxtConfig({
     },
   },
 
+  runtimeConfig: {
+    contentDir,
+  },
+
   nitro: {
     prerender: {
-      routes: ["/blog", "/moments", "/zh/moments", ...getBlogRoutes()],
+      routes: [
+        "/robots.txt",
+        "/sitemap.xml",
+        "/llms.txt",
+        "/llms-full.txt",
+        "/now.md",
+        "/uses.md",
+        "/blog/rss.xml",
+        "/blog",
+        "/moments",
+        "/zh/moments",
+        ...blogRoutes,
+        ...blogMarkdownRoutes,
+      ],
     },
   },
 
